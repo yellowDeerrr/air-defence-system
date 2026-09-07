@@ -9,6 +9,8 @@
 *.jpg
 *.jpeg
 *.png
+datasets/
+photos/*.jpg
 
 # IDE
 .vscode/
@@ -31,9 +33,3 @@ env/
 *.jpg
 *.jpeg
 *.png
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo

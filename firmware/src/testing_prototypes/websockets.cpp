@@ -30,20 +30,20 @@
 //             Serial.println("[WS] ✗ Disconnected");
 //             wasConnected = false;
 //             break;
-            
+
 //         case WStype_CONNECTED:
 //             Serial.printf("[WS] ✓ CONNECTED to ws://%s:%d/\n", ws_host, ws_port);
 //             wasConnected = true;
 //             break;
-            
+
 //         case WStype_TEXT:
 //             Serial.printf("[WS] ← %s\n", payload);
 //             break;
-            
+
 //         case WStype_ERROR:
 //             Serial.println("[WS] ✗ ERROR");
 //             break;
-            
+
 //         default:
 //             break;
 //     }
@@ -51,32 +51,32 @@
 
 // void connectWebSocket() {
 //     Serial.printf("[WS] Connecting to ws://%s:%d/\n", ws_host, ws_port);
-    
+
 //     webSocket.disconnect();
 //     delay(100);
-    
+
 //     webSocket.begin(ws_host, ws_port, "/");
 //     webSocket.onEvent(webSocketEvent);
 //     webSocket.setReconnectInterval(5000);
-    
+
 //     lastConnectAttempt = millis();
 // }
 
 // void setup() {
 //     Serial.begin(115200);
 //     delay(1000);
-    
+
 //     Serial.println("\n========================================");
 //     Serial.println("  ESP32-S3 Air Defence - WebSocket");
 //     Serial.println("========================================\n");
-    
+
 //     Serial.printf("Debug image: %u bytes\n\n", debug_image_len);
-    
+
 //     // WiFi
 //     Serial.printf("Connecting to: %s\n", ssid);
 //     WiFi.mode(WIFI_STA);
 //     WiFi.begin(ssid, password);
-    
+
 //     int attempts = 0;
 //     while (WiFi.status() != WL_CONNECTED && attempts < 30) {
 //         delay(500);
@@ -84,33 +84,33 @@
 //         attempts++;
 //     }
 //     Serial.println();
-    
+
 //     if (WiFi.status() != WL_CONNECTED) {
 //         Serial.println("✗ WiFi FAILED!");
 //         delay(5000);
 //         ESP.restart();
 //     }
-    
+
 //     Serial.println("✓ WiFi OK!");
 //     Serial.print("IP: ");
 //     Serial.println(WiFi.localIP());
 //     Serial.println();
-    
+
 //     // WebSocket
 //     connectWebSocket();
-    
+
 //     Serial.println("========================================\n");
 // }
 
 // void loop() {
 //     webSocket.loop();
-    
+
 //     // Reconnect if needed
 //     if (!webSocket.isConnected() && (millis() - lastConnectAttempt > RECONNECT_INTERVAL)) {
 //         Serial.println(wasConnected ? "[WS] Lost, reconnecting..." : "[WS] Retrying...");
 //         connectWebSocket();
 //     }
-    
+
 //     // Send frames
 //     unsigned long currentTime = millis();
 //     if (currentTime - lastSendTime >= SEND_INTERVAL) {
@@ -118,9 +118,9 @@
 //             unsigned long sendStart = millis();
 //             bool success = webSocket.sendBIN(debug_image, debug_image_len);
 //             unsigned long sendTime = millis() - sendStart;
-            
+
 //             if (success) {
-//                 Serial.printf("[%lu] → Sent %u bytes (took %lu ms)\n", 
+//                 Serial.printf("[%lu] → Sent %u bytes (took %lu ms)\n",
 //                               currentTime, debug_image_len, sendTime);
 //             } else {
 //                 Serial.println("[ERROR] Send failed!");
@@ -205,7 +205,7 @@
 //   udp.write(mine, mineLength);
 //   udp.endPacket();
 //   Serial.println("Sent");
-  
+
 //   frameNum++;
 //   delay(1000);  // 0.1s
 // }
